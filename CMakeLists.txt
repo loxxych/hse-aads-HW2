@@ -7,6 +7,5 @@ include_directories(.)
 
 add_executable(HW2
         Tests/tests.cpp
-        Queue/queue.cpp
         Queue/queue.h
         Stack/stack.h)

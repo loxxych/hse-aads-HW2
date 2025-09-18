@@ -7,19 +7,62 @@
 
 #include "../Stack/stack.h"
 
+template <typename T>
 class Queue {
 private:
-    Stack<int> pushStack_;
-    Stack<int> popStack_;
+    Stack<T> pushStack_;
+    Stack<T> popStack_;
 
 public:
-    void push(int element);
-    int pop( );
-    Node<int>* front( );
-    Node<int>* back();
-    //int currentMin();
+    void push(T element) {
+        pushStack_.push(element);
+    }
 
-    bool isEmpty();
+    T pop( ) {
+        if (this->isEmpty()) {
+            throw std::runtime_error("Queue is empty");
+        }
+
+        if (popStack_.isEmpty()) {
+            while (!pushStack_.isEmpty()) {
+                popStack_.push(pushStack_.pop());
+            }
+        }
+
+        return popStack_.pop();
+    }
+
+    Node<T>* front( ) {
+        if (popStack_.isEmpty()) {
+            return pushStack_.bottom();
+        }
+        return popStack_.top();
+    }
+
+    Node<T>* back() {
+        if (pushStack_.isEmpty()) {
+            return popStack_.bottom();
+        }
+        return pushStack_.top();
+    }
+
+    T currentMin() {
+        if (isEmpty()) {
+            throw std::runtime_error("Queue is empty");
+        }
+
+        if (popStack_.isEmpty()) {
+            return pushStack_.getMin();
+        } else if (pushStack_.isEmpty()) {
+            return popStack_.getMin();
+        }
+
+        return std::min(pushStack_.getMin(), popStack_.getMin());
+    }
+
+    bool isEmpty() {
+        return popStack_.isEmpty() && pushStack_.isEmpty();
+    }
 };
 
 

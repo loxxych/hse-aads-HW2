@@ -28,13 +28,22 @@ int runStackTests() {
     if (stack.isEmpty()) { std::cout << "Test 3: PASSED\n"; }
     else { std::cout << "Test 3: FAILED\n"; return 1; }
 
+    // .getMin() test
+    stack.push(5);
+    if (stack.getMin() != 5) { std::cout << "Test 4: FAILED\n"; return 1; }
+    stack.push(6);
+    if (stack.getMin() != 5) { std::cout << "Test 4: FAILED\n"; return 1; }
+    stack.push(-68);
+    if (stack.getMin() != -68) { std::cout << "Test 4: FAILED\n"; return 1; }
+    else { std::cout << "Test 4: PASSED\n"; }
+
     return 0;
 }
 
 int runQueueTests() {
     std::cout << "QUEUE TESTS:\n";
 
-    Queue queue;
+    Queue<int> queue;
 
     // .push() and .pop tests
     // test 1
@@ -89,19 +98,35 @@ int runQueueTests() {
     else { std::cout << "Test 6: FAILED\n"; return 1; }
     while (!queue.isEmpty()) { queue.pop(); }
 
+    // .currentMin() test
+    queue.push(5);
+    if (queue.currentMin() != 5) { std::cout << "Test 7: FAILED\n"; return 1; }
+    queue.push(6);
+    if (queue.currentMin() != 5) { std::cout << "Test 7: FAILED\n"; return 1; }
+    queue.push(-68);
+    if (queue.currentMin() != -68) { std::cout << "Test 7: FAILED\n"; return 1; }
+    queue.pop();
+    if (queue.currentMin() != -68) { std::cout << "Test 7: FAILED\n"; return 1; }
+    std::cout << "Test 7: PASSED\n";
+
     return 0;
 }
 
 int runTests() {
     int stackTestResult = runStackTests();
-    std::cout << "======================\n";
+    std::cout << "=================\n";
     int queueTestResult = runQueueTests();
     return stackTestResult + queueTestResult;
 }
 
 int main() {
     if (runTests() == 0) {
+        std::cout << "=================\n";
         std::cout << "ALL TESTS PASSED.\n";
+    } else {
+        std::cout << "=================\n";
+        std::cout << "TESTS FAILED.\n";
     }
+
     return 0;
 }
