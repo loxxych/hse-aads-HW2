@@ -23,6 +23,10 @@ private:
 
 public:
     T getMin() {
+        if (isEmpty()) {
+            throw std::runtime_error("Stack is empty");
+        }
+
         return head_->min_;
     }
 
