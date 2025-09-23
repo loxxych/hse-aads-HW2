@@ -18,9 +18,13 @@ int runStackTests() {
     else { std::cout << "Test 1: FAILED\n"; return 1; }
 
     // .top() test
+    stack.push(2);
+    stack.push(1);
     stack.push(4);
     if (stack.top()->data_ == 4) { std::cout << "Test 2: PASSED\n"; }
     else { std::cout << "Test 2: FAILED\n"; return 1; }
+    stack.pop();
+    stack.pop();
 
     // .isEmpty() test
     if (stack.isEmpty()) { std::cout << "Test 3: FAILED\n"; }

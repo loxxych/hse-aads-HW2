@@ -33,6 +33,10 @@ public:
     }
 
     Node<T>* front( ) {
+        if (isEmpty()) {
+            throw std::runtime_error("Queue is empty");
+        }
+
         if (popStack_.isEmpty()) {
             return pushStack_.bottom();
         }
@@ -40,6 +44,10 @@ public:
     }
 
     Node<T>* back() {
+        if (isEmpty()) {
+            throw std::runtime_error("Queue is empty");
+        }
+
         if (pushStack_.isEmpty()) {
             return popStack_.bottom();
         }

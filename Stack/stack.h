@@ -59,10 +59,18 @@ public:
     }
 
     Node<T>* top() {
+        if (isEmpty()) {
+            throw std::runtime_error("Stack is empty");
+        }
+
         return head_;
     }
 
     Node<T>* bottom() {
+        if (isEmpty()) {
+            throw std::runtime_error("Stack is empty");
+        }
+
         Node<T>* temp = head_;
         while (temp->next_ != nullptr) {
             temp = temp->next_;
